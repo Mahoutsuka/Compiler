@@ -1,21 +1,34 @@
 /* Student's code goes here (Cooperative Threads). */
 enum thread_status {
+    THREAD_UNUSED,
 	THREAD_RUNNING,
+    THREAD_READY,
+    THREAD_ZOMBIE,
+    THREAD_WAITING
     /* Define the various possible status of a thread. */
 
 };
 
 struct thread {
     int id;
-    void* sp;
+    void* sp; // simply storing a 32 bit address with no information on data type
+    void* stack_base;
     enum thread_status status;
+    void (*entry_func)(void *);
+    void* entry_args;
     /* Define the data structure for thread control block. */
 
 };
 
+#define TCB_SIZE 1024
+int current_idx;
+struct thread TCB[TCB_SIZE];
+
 struct cv {
     /* Define the data structure for conditional variables. */
-
+    int cond; // head index of the CVB FIFO queue (next waiter to signal)
+    int tail; // tail index of the CVB FIFO queue (next free slot to enqueue into)
+    struct thread CVB[1024];
 };
 /* Student's code ends here. */
 

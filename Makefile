@@ -10,9 +10,10 @@ LDFLAGS     = -nostdlib -lc -lgcc
 CFLAGS      = -march=rv32ima_zicsr -mabi=ilp32 -Wl,--gc-sections -ffunction-sections -fdata-sections -fdiagnostics-show-option -fno-builtin
 DEBUG_FLAGS = --source --all-headers --demangle --line-numbers --wide
 
+THREAD_SRC = threads_queue.c
 all:
 	@printf "$(YELLOW)-------- Compile Multi-threading --------$(END)\n"
-	$(RISCV_CC) $(CFLAGS) thread.s thread.c -Tthread.lds $(LDFLAGS) -o thread.elf
+	$(RISCV_CC) $(CFLAGS) thread.s $(THREAD_SRC) -Tthread.lds $(LDFLAGS) -o thread.elf
 	$(OBJDUMP) $(DEBUG_FLAGS) thread.elf > thread.lst
 	$(OBJCOPY) -O binary thread.elf thread.bin
 
